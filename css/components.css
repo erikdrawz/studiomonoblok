@@ -1,8 +1,13 @@
 /* Shared UI components, used by the homepage and the game pages. */
 
-/* "Demo available on Steam" line (homepage card + game page) */
+/* Release date / "Demo available on Steam" line (homepage card + game page) */
+.release,
 .demo-available {
     color: #9CCBFA;
+}
+
+.release time,
+.demo-available {
     font-weight: 600;
 }
 

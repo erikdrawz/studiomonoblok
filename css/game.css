@@ -175,11 +175,6 @@ section[id] {
     color: rgba(252, 245, 223, 0.6);
 }
 
-.game-meta time {
-    color: #FCF5DF;
-    font-weight: 600;
-}
-
 .vgc-badge img {
     display: block;
     height: 28px;
