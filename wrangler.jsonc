@@ -1,0 +1,14 @@
+{
+  // Static-assets-only Worker: no "main" field, no Worker code. Cloudflare serves
+  // the files in public/ as they are. Pushing to main deploys (Workers Builds).
+  "name": "studiomonoblok",
+  "compatibility_date": "2026-12-03",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./public"
+    // Default html_handling ("auto-trailing-slash") serves /earthlings from
+    // earthlings.html and redirects /earthlings.html to /earthlings.
+  }
+}

@@ -3,15 +3,15 @@ from the GAMES data below: gallery, info panel, press, creator coverage,
 timeline and credits. The <head> of each page (title, OG tags, JSON-LD)
 is kept as is, so edit that directly in the HTML.
 
-Usage, from the site folder:  python3 _tools/build_game_pages.py
+Usage, from the repo root:  python3 tools/build_game_pages.py
 
-The folder name starts with "_" so GitHub Pages doesn't publish it."""
+Only public/ is published, so this script stays off the website."""
 import html
 import re
 import sys
 from pathlib import Path
 
-SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "public"
 esc = html.escape
 
 STEAM_SYMBOL = '''    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
