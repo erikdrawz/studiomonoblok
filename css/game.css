@@ -1,0 +1,503 @@
+/* Shared layout for the game pages (earthlings.html, endlessrails.html).
+   Steam-style top section: screenshot gallery on the left, game info on the right. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background: #131313;
+    color: #FCF5DF;
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(19, 19, 19, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    z-index: 1000;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: #FCF5DF;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #cccccc;
+}
+
+/* Sections land below the fixed header when jumped to */
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+/* ---------- Top: gallery + info ---------- */
+.game-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+}
+
+/* Gallery: two stacked images cross-fade when switching */
+.gallery-main {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+}
+
+.gallery-main img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.gallery-main img.is-visible {
+    opacity: 1;
+    pointer-events: auto; /* right-click "Save image as..." hits the visible one */
+    z-index: 1;
+}
+
+.gallery-thumbs {
+    position: relative;
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #3a3a3a transparent;
+}
+
+.gallery-thumb {
+    flex: 0 0 auto;
+    width: 116px;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #000;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-thumb:hover,
+.gallery-thumb:focus-visible {
+    opacity: 0.85;
+}
+
+.gallery-thumb.is-active {
+    opacity: 1;
+    border-color: #FCF5DF;
+}
+
+/* Info panel */
+.game-panel h1 {
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
+}
+
+/* Release date + review badge */
+.game-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    color: rgba(252, 245, 223, 0.6);
+}
+
+.game-meta time,
+.game-meta .release-value {
+    color: #FCF5DF;
+    font-weight: 600;
+}
+
+.vgc-badge img {
+    display: block;
+    height: 28px;
+    width: auto;
+}
+
+.game-summary {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+}
+
+/* Compact buttons: Steam, Trailer, Press Kit in one row */
+.game-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.game-buttons .btn-steam,
+.game-buttons .btn-secondary {
+    height: 40px;
+    gap: 0.45rem;
+    padding: 0 0.8rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+.game-buttons .btn-steam {
+    padding-left: 0.7rem;
+}
+
+.game-buttons svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ---------- Press / coverage / timeline / credits: 2-column grid ---------- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem 4rem;
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+}
+
+/* Heading followed by a rule that fills the rest of the column */
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+}
+
+.section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(252, 245, 223, 0.25);
+}
+
+/* Bulleted link lists (press, creator coverage) */
+.link-list {
+    list-style: none;
+}
+
+.link-list li {
+    position: relative;
+    padding-left: 1.25rem;
+}
+
+.link-list li + li {
+    margin-top: 0.6rem;
+}
+
+.link-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(252, 245, 223, 0.5);
+}
+
+.link-list a,
+.timeline a,
+.credits a {
+    color: #FCF5DF;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(252, 245, 223, 0.25);
+    transition: border-color 0.2s ease;
+}
+
+.link-list a::after,
+.timeline a::after,
+.credits a::after {
+    content: " \2197"; /* ↗ opens in a new tab */
+    font-size: 0.8em;
+    color: rgba(252, 245, 223, 0.5);
+}
+
+.link-list a:hover,
+.timeline a:hover,
+.credits a:hover {
+    border-bottom-color: #FCF5DF;
+}
+
+/* Timeline: dots on a vertical line */
+.timeline {
+    position: relative;
+    list-style: none;
+    padding-left: 24px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    width: 1px;
+    background: rgba(252, 245, 223, 0.25);
+}
+
+.timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+}
+
+.timeline li + li {
+    margin-top: 0.9rem;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 0.4rem;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #FCF5DF;
+    border-radius: 50%;
+    background: #131313;
+}
+
+.timeline time {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(252, 245, 223, 0.6);
+}
+
+/* Credits: role / name pairs */
+.credits div {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) 1fr;
+    gap: 1rem;
+}
+
+.credits div + div {
+    margin-top: 0.75rem;
+}
+
+.credits dt {
+    color: rgba(252, 245, 223, 0.6);
+}
+
+.credits dd {
+    font-weight: 700;
+}
+
+/* ---------- Contact + footer ---------- */
+.btn {
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    border-radius: 4px;
+    font-size: 1rem;
+    border: 2px solid #FCF5DF;
+    color: #FCF5DF;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover {
+    background: #FCF5DF;
+    color: #131313;
+}
+
+.contact {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid #2a2a2a;
+}
+
+.contact h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.contact h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.social-section {
+    margin-top: 3rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background: #2a2a2a;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.social-links a img {
+    width: 20px;
+    height: 20px;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #ff6b35;
+    transform: translateY(-3px);
+}
+
+.social-links a:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.footer {
+    border-top: 1px solid #333;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.footer a {
+    color: #888;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #FCF5DF;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 900px) {
+    .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3rem;
+    }
+
+    .game-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        padding-top: 7rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .game-panel h1 {
+        font-size: 1.8rem;
+    }
+
+    .gallery-thumb {
+        width: 90px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .gallery-main img {
+        transition: none;
+    }
+}

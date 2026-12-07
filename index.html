@@ -28,6 +28,7 @@
 
     <!-- Fonts -->
     <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="css/components.css">
 
     <!-- Structured data: Organization -->
     <script type="application/ld+json">
@@ -185,36 +186,6 @@
             letter-spacing: 0.05em;
         }
 
-        /* Status tags: Released / Demo Released / Pre-Production */
-        .status-tag {
-            display: inline-block;
-            padding: 0.35rem 0.9rem;
-            border: 1px solid;
-            border-radius: 10px;
-            font-family: 'Rubik', sans-serif;
-            font-weight: 500;
-            font-size: 0.85rem;
-            line-height: 1.4;
-        }
-
-        .status-released {
-            color: #9DEBBE;
-            background: rgba(52, 199, 120, 0.08);
-            border-color: rgba(52, 199, 120, 0.45);
-        }
-
-        .status-demo {
-            color: #9CCBFA;
-            background: rgba(66, 153, 235, 0.08);
-            border-color: rgba(66, 153, 235, 0.45);
-        }
-
-        .status-preproduction {
-            color: #F5D08A;
-            background: rgba(232, 170, 60, 0.08);
-            border-color: rgba(232, 170, 60, 0.45);
-        }
-
         .game-info p {
             margin-bottom: 2rem;
             font-size: 1rem;
@@ -228,51 +199,6 @@
             align-items: center;
         }
 
-        /* Game card buttons: primary (View on Steam) + secondary (Press Kit) */
-        .btn-steam,
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            height: 52px;
-            padding: 0 1.4rem;
-            border: 1px solid;
-            border-radius: 14px;
-            font-family: 'Rubik', sans-serif;
-            font-weight: 500;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: border-color 0.3s ease, background 0.3s ease;
-        }
-
-        .btn-steam {
-            padding-left: 1.1rem;
-            border-color: rgba(130, 170, 210, 0.35);
-            background: linear-gradient(180deg, #23344A 0%, #1B2838 100%);
-            color: #FFFFFF;
-        }
-
-        .btn-secondary {
-            border-color: rgba(252, 245, 223, 0.3);
-            background: transparent;
-            color: #FCF5DF;
-        }
-
-        .btn-secondary:hover {
-            border-color: rgba(252, 245, 223, 0.7);
-            background: rgba(252, 245, 223, 0.06);
-        }
-
-        .btn-steam svg {
-            width: 24px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-
-        .btn-steam:hover {
-            border-color: rgba(160, 200, 240, 0.7);
-            background: linear-gradient(180deg, #2A3F59 0%, #203047 100%);
-        }
 
         .btn {
             padding: 0.85rem 2rem;
