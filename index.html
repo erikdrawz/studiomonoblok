@@ -173,17 +173,22 @@
             border-radius: 8px;
         }
 
-        .game-title-row {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem 1rem;
-            margin-bottom: 1.25rem;
-        }
-
         .game-info h2 {
             font-size: 1.75rem;
             letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+        }
+
+        /* Release date or demo availability, under the title */
+        .game-meta {
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            color: rgba(252, 245, 223, 0.6);
+        }
+
+        .game-meta time {
+            color: #FCF5DF;
+            font-weight: 600;
         }
 
         .game-info p {
@@ -331,10 +336,8 @@
                 <div class="game-art-placeholder" style="background-image: url('capsule-endlessrails.jpg');" role="img" aria-label="Endless Rails key art"></div>
             </div>
             <div class="game-info">
-                <div class="game-title-row">
-                    <h2>ENDLESS RAILS</h2>
-                    <span class="status-tag status-released">Released</span>
-                </div>
+                <h2>ENDLESS RAILS</h2>
+                <div class="game-meta">Release Date: <time datetime="2026-09-29">2026 September 29</time></div>
                 <p>Endless Rails is an isometric bullet heaven roguelite where you defeat hordes of monsters with your drones to protect your train as it rolls through the wasteland.</p>
                 <div class="game-buttons">
                     <a href="#" class="btn-steam" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#steam-logo"/></svg>View on Steam</a>
@@ -351,10 +354,8 @@
                 <div class="game-art-placeholder" style="background-image: url('capsule-earthlings.jpg');" role="img" aria-label="Earthlings key art"></div>
             </div>
             <div class="game-info">
-                <div class="game-title-row">
-                    <h2>EARTHLINGS</h2>
-                    <span class="status-tag status-demo">Demo Released</span>
-                </div>
+                <h2>EARTHLINGS</h2>
+                <div class="game-meta"><span class="demo-available">Demo available on Steam</span></div>
                 <p>Earthlings is a side-scrolling settlement builder. Manage your colonies and survive disasters while you make weird monuments for a space delivery guy pretending to be your God.</p>
                 <div class="game-buttons">
                     <a href="https://store.steampowered.com/app/3508530/Earthlings/" class="btn-steam" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#steam-logo"/></svg>View on Steam</a>

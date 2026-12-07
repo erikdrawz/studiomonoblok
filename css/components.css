@@ -1,33 +1,9 @@
 /* Shared UI components, used by the homepage and the game pages. */
 
-/* Status tags: Released / Demo Released / Pre-Production */
-.status-tag {
-    display: inline-block;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid;
-    border-radius: 10px;
-    font-family: 'Rubik', sans-serif;
-    font-weight: 500;
-    font-size: 0.85rem;
-    line-height: 1.4;
-}
-
-.status-released {
-    color: #9DEBBE;
-    background: rgba(52, 199, 120, 0.08);
-    border-color: rgba(52, 199, 120, 0.45);
-}
-
-.status-demo {
+/* "Demo available on Steam" line (homepage card + game page) */
+.demo-available {
     color: #9CCBFA;
-    background: rgba(66, 153, 235, 0.08);
-    border-color: rgba(66, 153, 235, 0.45);
-}
-
-.status-preproduction {
-    color: #F5D08A;
-    background: rgba(232, 170, 60, 0.08);
-    border-color: rgba(232, 170, 60, 0.45);
+    font-weight: 600;
 }
 
 /* Buttons: primary (View on Steam) + secondary (Press Kit, Trailer, ...) */

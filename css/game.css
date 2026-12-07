@@ -175,8 +175,7 @@ section[id] {
     color: rgba(252, 245, 223, 0.6);
 }
 
-.game-meta time,
-.game-meta .release-value {
+.game-meta time {
     color: #FCF5DF;
     font-weight: 600;
 }
