@@ -27,9 +27,7 @@
     <meta name="twitter:image" content="https://monoblokstudio.com/social-icon.jpg">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts/fonts.css">
 
     <!-- Structured data: Organization -->
     <script type="application/ld+json">
@@ -174,10 +172,47 @@
             border-radius: 8px;
         }
 
+        .game-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            margin-bottom: 1.25rem;
+        }
+
         .game-info h2 {
             font-size: 1.75rem;
             letter-spacing: 0.05em;
-            margin-bottom: 1.25rem;
+        }
+
+        /* Status tags: Released / Demo Released / Pre-Production */
+        .status-tag {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            border: 1px solid;
+            border-radius: 10px;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .status-released {
+            color: #9DEBBE;
+            background: rgba(52, 199, 120, 0.08);
+            border-color: rgba(52, 199, 120, 0.45);
+        }
+
+        .status-demo {
+            color: #9CCBFA;
+            background: rgba(66, 153, 235, 0.08);
+            border-color: rgba(66, 153, 235, 0.45);
+        }
+
+        .status-preproduction {
+            color: #F5D08A;
+            background: rgba(232, 170, 60, 0.08);
+            border-color: rgba(232, 170, 60, 0.45);
         }
 
         .game-info p {
@@ -190,6 +225,53 @@
             display: flex;
             gap: 1.25rem;
             flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* Game card buttons: primary (View on Steam) + secondary (Press Kit) */
+        .btn-steam,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            height: 52px;
+            padding: 0 1.4rem;
+            border: 1px solid;
+            border-radius: 14px;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .btn-steam {
+            padding-left: 1.1rem;
+            border-color: rgba(130, 170, 210, 0.35);
+            background: linear-gradient(180deg, #23344A 0%, #1B2838 100%);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            border-color: rgba(252, 245, 223, 0.3);
+            background: transparent;
+            color: #FCF5DF;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(252, 245, 223, 0.7);
+            background: rgba(252, 245, 223, 0.06);
+        }
+
+        .btn-steam svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .btn-steam:hover {
+            border-color: rgba(160, 200, 240, 0.7);
+            background: linear-gradient(180deg, #2A3F59 0%, #203047 100%);
         }
 
         .btn {
@@ -289,6 +371,13 @@
     </style>
 </head>
 <body>
+    <!-- Shared icons -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="steam-logo" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/>
+        </symbol>
+    </svg>
+
     <h1 class="sr-only">Studio Monoblok</h1>
 
     <!-- Intro -->
@@ -297,7 +386,7 @@
             <img src="i_studio_logo_l.png" alt="Studio Monoblok">
         </div>
         <p class="intro-description">
-            Independent game development studio based in Budapest, Hungary. Co-founders Marcell and Erik focus on building games with gorgeous visuals and deep, satisfying systems.
+            Independent game development studio based in Budapest, Hungary, founded by Erik and Marcell.
         </p>
         <div class="intro-socials">
             <a href="https://www.youtube.com/@StudioMonoblok" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="i_youtube.png" alt=""></a>
@@ -316,11 +405,14 @@
                 <div class="game-art-placeholder" style="background-image: url('capsule-endlessrails.jpg');" role="img" aria-label="Endless Rails key art"></div>
             </div>
             <div class="game-info">
-                <h2>ENDLESS RAILS</h2>
+                <div class="game-title-row">
+                    <h2>ENDLESS RAILS</h2>
+                    <span class="status-tag status-released">Released</span>
+                </div>
                 <p>Endless Rails is an isometric bullet heaven roguelite where you defeat hordes of monsters with your drones to protect your train as it rolls through the wasteland.</p>
                 <div class="game-buttons">
-                    <a href="#" class="btn" target="_blank" rel="noopener noreferrer">STEAM</a>
-                    <a href="endlessrails.html" class="btn">PRESS KIT</a>
+                    <a href="#" class="btn-steam" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#steam-logo"/></svg>View on Steam</a>
+                    <a href="endlessrails.html" class="btn-secondary">Press Kit</a>
                 </div>
             </div>
         </article>
@@ -333,11 +425,14 @@
                 <div class="game-art-placeholder" style="background-image: url('capsule-earthlings.jpg');" role="img" aria-label="Earthlings key art"></div>
             </div>
             <div class="game-info">
-                <h2>EARTHLINGS</h2>
+                <div class="game-title-row">
+                    <h2>EARTHLINGS</h2>
+                    <span class="status-tag status-demo">Demo Released</span>
+                </div>
                 <p>Earthlings is a side-scrolling settlement builder. Manage your colonies and survive disasters while you make weird monuments for a space delivery guy pretending to be your God.</p>
                 <div class="game-buttons">
-                    <a href="https://store.steampowered.com/app/3508530/Earthlings/" class="btn" target="_blank" rel="noopener noreferrer">STEAM</a>
-                    <a href="earthlings.html" class="btn">PRESS KIT</a>
+                    <a href="https://store.steampowered.com/app/3508530/Earthlings/" class="btn-steam" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#steam-logo"/></svg>View on Steam</a>
+                    <a href="earthlings.html" class="btn-secondary">Press Kit</a>
                 </div>
             </div>
         </article>
