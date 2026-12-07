@@ -336,6 +336,7 @@ section[id] {
 
 /* Award callout in the timeline */
 .award {
+    display: block; /* always on its own line under the event */
     color: #F2C14E;
     font-weight: 600;
 }

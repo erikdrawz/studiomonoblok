@@ -87,7 +87,7 @@ GAMES = {
         "name": "EARTHLINGS",
         "alt_name": "Earthlings",
         "release": None,  # no date announced yet
-        "summary": "Earthlings is a side-scrolling settlement builder. Manage your colonies and survive disasters while you make weird monuments for a space delivery guy pretending to be your God.",
+        "summary": "Earthlings is a side-scrolling real-time strategy game. Manage your colonies and survive disasters while you make weird monuments for a space delivery guy pretending to be your God.",
         "trailer": "https://www.youtube.com/watch?v=U0DZ998tXUk",
         "vgc": None,
         "steam": "https://store.steampowered.com/app/3508530/Earthlings/",
@@ -120,7 +120,7 @@ GAMES = {
             ("2025-01", "Jan 2025", "Project Start"),
             ("2025-09", "Sept 2025", "Earthlings @ {Budapest Game Dev Day} (Budapest, HU)", "https://gamedevday.hu/"),
             ("2025-10", "Oct 2025", "Earthlings @ {POLARIS} (Hamburg, DE)", "https://polaris-con.de/"),
-            ("2025-10", "Oct 2025", "Earthlings @ {Game Days} (Košice, SK) – [[Best Indie Pitch Award!]]", "https://gamedays.sk/"),
+            ("2025-10", "Oct 2025", "Earthlings @ {Game Days} (Košice, SK) [[Best Indie Pitch Award!]]", "https://gamedays.sk/"),
             ("2026-01", "Jan 2026", "Demo Launch"),
             ("2026-03", "March 2026", "Project On Hold"),
         ],
