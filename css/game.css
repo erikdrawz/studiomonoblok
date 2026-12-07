@@ -334,6 +334,12 @@ section[id] {
     color: rgba(252, 245, 223, 0.6);
 }
 
+/* Award callout in the timeline */
+.award {
+    color: #F2C14E;
+    font-weight: 600;
+}
+
 /* Credits: role / name pairs */
 .credits div {
     display: grid;
