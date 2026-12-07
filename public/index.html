@@ -173,6 +173,28 @@
             border-radius: 8px;
         }
 
+        /* Capsule art links to the game page and lifts slightly on hover */
+        a.game-art {
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        a.game-art:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            a.game-art {
+                transition: box-shadow 0.25s ease;
+            }
+
+            a.game-art:hover {
+                transform: none;
+            }
+        }
+
         .game-info h2 {
             font-size: 1.75rem;
             letter-spacing: 0.05em;
@@ -327,9 +349,9 @@
     <div class="games">
         <!-- Endless Rails -->
         <article class="game">
-            <div class="game-art">
-                <div class="game-art-placeholder" style="background-image: url('capsule-endlessrails.jpg');" role="img" aria-label="Endless Rails key art"></div>
-            </div>
+            <a class="game-art" href="endlessrails.html" tabindex="-1" aria-hidden="true">
+                <div class="game-art-placeholder" style="background-image: url('capsule-endlessrails.jpg');"></div>
+            </a>
             <div class="game-info">
                 <h2>ENDLESS RAILS</h2>
                 <div class="game-meta"><span class="release">Release Date: <time datetime="2026-09-29">2026 September 29</time></span></div>
@@ -345,9 +367,9 @@
 
         <!-- Earthlings -->
         <article class="game">
-            <div class="game-art">
-                <div class="game-art-placeholder" style="background-image: url('capsule-earthlings.jpg');" role="img" aria-label="Earthlings key art"></div>
-            </div>
+            <a class="game-art" href="earthlings.html" tabindex="-1" aria-hidden="true">
+                <div class="game-art-placeholder" style="background-image: url('capsule-earthlings.jpg');"></div>
+            </a>
             <div class="game-info">
                 <h2>EARTHLINGS</h2>
                 <div class="game-meta"><span class="demo-available">Demo available on Steam</span></div>
