@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://monoblokstudio.com/sitemap.xml
+Sitemap: https://studiomonoblok.com/sitemap.xml
